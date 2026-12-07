@@ -258,6 +258,9 @@ h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.05;text-
 .choice{width:clamp(64px,19vmin,104px);height:clamp(64px,19vmin,104px);border-radius:22px;background:var(--paper);box-shadow:0 5px 0 var(--line);
   font:clamp(34px,10vmin,56px)/1 var(--emoji);display:grid;place-items:center}
 .choice.num{font-family:var(--display);font-weight:800}
+.pick.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:440px;margin:0 auto}
+@media (min-width:700px){.pick.wide{grid-template-columns:repeat(4,minmax(0,1fr));max-width:760px}}
+.pick.wide .choice{width:100%;height:clamp(66px,13vmin,100px);padding:0 8px;white-space:nowrap;font-size:clamp(28px,8.5vmin,46px)}
 .tap{background:var(--paper);box-shadow:0 4px 0 var(--line)}
 .no{animation:wob .4s}
 @keyframes wob{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -1105,15 +1108,15 @@ clock(a,d,w,win){const step=d<1?30:d<3?15:5;rounds(a,3,(box,next)=>{const h=1+rn
     const ha=((h%12)+m/60)*30,ma=m*6,NS='http://www.w3.org/2000/svg';let sv='<svg viewBox="0 0 200 200" class="clocksv"><circle cx="100" cy="100" r="92" fill="#FFFDF7" stroke="#2E3F58" stroke-width="8"/>';
     for(let k=1;k<=12;k++){const t=k*Math.PI/6;sv+=`<text x="${(100+72*Math.sin(t)).toFixed(1)}" y="${(100-72*Math.cos(t)).toFixed(1)}">${k}</text>`}
     for(let k=0;k<60;k++){const t=k*Math.PI/30,r1=k%5?86:82;sv+=`<line x1="${(100+r1*Math.sin(t)).toFixed(1)}" y1="${(100-r1*Math.cos(t)).toFixed(1)}" x2="${(100+89*Math.sin(t)).toFixed(1)}" y2="${(100-89*Math.cos(t)).toFixed(1)}" stroke="#2E3F58" stroke-width="${k%5?1:2.5}"/>`}
-    sv+=`<line x1="100" y1="100" x2="100" y2="54" stroke="#2E3F58" stroke-width="9" stroke-linecap="round" transform="rotate(${ha} 100 100)"/><line x1="100" y1="100" x2="100" y2="28" stroke="#3A86FF" stroke-width="5" stroke-linecap="round" transform="rotate(${ma} 100 100)"/><circle cx="100" cy="100" r="7" fill="#F25F5C"/></svg>`;
+    sv+=`<line x1="100" y1="100" x2="100" y2="54" stroke="#2E3F58" stroke-width="9" stroke-linecap="round" transform="rotate(${ha} 100 100)"/><line x1="100" y1="100" x2="100" y2="38" stroke="#3A86FF" stroke-width="5" stroke-linecap="round" transform="rotate(${ma} 100 100)"/><circle cx="100" cy="100" r="7" fill="#F25F5C"/></svg>`;
     const c=el('div','clockbox');c.innerHTML=sv;const right=fmt(h,m),o=new Set([right]);
     for(const x of shuffle([fmt(h+1,m),fmt(h-1,m),fmt(h,m+step),fmt(h,m-step),fmt(m/5||12,h*5),fmt(h,(m+30)%60)]))if(o.size<4)o.add(x);
-    box.append(c,choices(shuffle([...o]),v=>v===right,next,true))},win);return 'What time does the clock show?'},
+    const ch=choices(shuffle([...o]),v=>v===right,next,true);ch.classList.add('wide');box.append(c,ch)},win);return 'What time does the clock show?'},
 /* count the money: quarters, dimes, nickels and pennies, biggest first */
 coins(a,d,w,win){const kinds=d<2?[10,5,1]:[25,10,5,1];rounds(a,3,(box,next)=>{let cs=[],n=3+rnd(d<2?3:4);for(let k=0;k<n;k++)cs.push(pick(kinds));cs.sort((x,y)=>y-x);
     const tot=cs.reduce((x,y)=>x+y,0),row=el('div','coinrow');cs.forEach(v=>{const c=el('div','coin c'+v);c.append(el('b','',v+'¢'),el('small','',{25:'quarter',10:'dime',5:'nickel',1:'penny'}[v]));row.append(c)});
     const o=new Set([tot]);for(const x of shuffle([tot+1,tot-1,tot+5,tot-5,tot+10,tot-10,cs.length]))if(o.size<4&&x>0)o.add(x);
-    box.append(row,choices([...o].sort((x,y)=>x-y).map(v=>v+'¢'),v=>v===tot+'¢',next,true))},win);return 'How much money? Count the coins.'},
+    const ch=choices([...o].sort((x,y)=>x-y).map(v=>v+'¢'),v=>v===tot+'¢',next,true);ch.classList.add('wide');box.append(row,ch)},win);return 'How much money? Count the coins.'},
 /* spelling: hear the word, tap the letters in order */
 spell(a,d,w,win){const pool=SPELL.filter(x=>d<3?x[0].length<=5:x[0].length>=5);rounds(a,3,(box,next)=>spellRound(box,pick(pool),next),win);return 'Spell the word. Tap the letters in order.'},
 
@@ -2795,7 +2798,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='c805e16db0',last=0;
+  var MINE='50bdf628a2',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
