@@ -58,7 +58,7 @@ h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.05;text-
 .d-trail{background:var(--fox)}.d-art{background:var(--berry)}.d-learn{background:#3F7FD1}.d-games{background:#2E9C97}
 .d-abc{background:var(--sun);color:var(--ink)}.d-math{background:#3F7FD1}.d-usa{background:#2E9C97}.d-nat{background:#C98A2E}.d-sci{background:#5BAE5B}.d-soc{background:#D9774A}
 #door{background:linear-gradient(#BFE6F2,var(--sky) 55%,#CFEBB8)}
-.doorgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
+.doorgrid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:safe center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
 .doorgrid[hidden]{display:none}
 .doorgrid .door{min-height:clamp(150px,24vh,240px)}
 .sethide{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}

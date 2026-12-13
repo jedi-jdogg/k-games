@@ -73,7 +73,7 @@ h1,h2{font-family:var(--display);font-weight:800;margin:0;line-height:1.05;text-
 .d-trail{background:var(--fox)}.d-art{background:var(--berry)}.d-learn{background:#3F7FD1}.d-games{background:#2E9C97}
 .d-abc{background:var(--sun);color:var(--ink)}.d-math{background:#3F7FD1}.d-usa{background:#2E9C97}.d-nat{background:#C98A2E}.d-sci{background:#5BAE5B}.d-soc{background:#D9774A}
 #door{background:linear-gradient(#BFE6F2,var(--sky) 55%,#CFEBB8)}
-.doorgrid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
+.doorgrid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:safe center;gap:18px;width:min(100%,760px);margin:0 auto;padding:16px}
 .doorgrid[hidden]{display:none}
 .doorgrid .door{min-height:clamp(150px,24vh,240px)}
 .sethide{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -551,10 +551,10 @@ img.bear,img.cheetah,img.deer,img.baby{width:1em;height:1em;vertical-align:-.14e
 <section class="screen" id="door" hidden>
   <div class="bar"><button class="btn round" data-go="home" aria-label="Home">🏠</button><h2 id="doorTitle">Learn</h2><span class="stars" id="starCount8">⭐ 0</span></div>
   <div class="doorgrid" id="doorLearn">
+    <button class="door d-school" id="goSchool"><span class="di">🏫</span><b>School Week</b><small>Shapes, sounds, animals</small></button>
     <button class="door d-abc" id="goAbc"><span class="di">🔤</span><b>ABC Letters</b><small>Trace big and small letters</small></button>
     <button class="door d-math" id="goMath"><span class="di">🔢</span><b>Math</b><small>Adding and taking away</small></button>
     <button class="door d-usa" id="goUsa"><span class="di">🗺️</span><b>USA Map</b><small>Find the states</small></button>
-    <button class="door d-school" id="goSchool"><span class="di">🏫</span><b>School Week</b><small>Shapes, sounds, animals</small></button>
   </div>
   <div class="doorgrid" id="doorGames">
     <button class="door d-nat" id="goNat"><span class="di">🚙</span><b>Safari Drive</b><small>Animals and plants</small></button>
@@ -2859,7 +2859,7 @@ if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 (function(){
   if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
   navigator.serviceWorker.register('sw.js').catch(function(){});
-  var MINE='ff773bdf64',last=0;
+  var MINE='281556c106',last=0;
   function check(){
     if(Date.now()-last<60000)return;last=Date.now();
     fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
